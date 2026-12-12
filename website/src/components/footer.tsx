@@ -7,7 +7,10 @@ import { discordUrl, docsUrl, githubUrl } from "@/lib/site"
 const columns = [
 	{
 		title: "Product",
-		links: [{ label: "Weekly digest", href: "/digest" }],
+		links: [
+			{ label: "Weekly Digest", href: "/digest" },
+			{ label: "Blog", href: "/blog" },
+		],
 	},
 	{
 		title: "Developers",

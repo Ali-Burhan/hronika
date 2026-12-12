@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { BrandLogo } from "./brand-logos"
 import { DevelopersMenu } from "./developers-menu"
+import { ResourcesMenu } from "./resources-menu"
 import { appUrl, githubUrl } from "@/lib/site"
 
 export function Header() {
@@ -13,12 +14,7 @@ export function Header() {
 						<Image src="/hronika-horizontal-color.svg" alt="hronika" width={112} height={24} priority />
 					</Link>
 					<nav className="hidden items-center sm:flex">
-						<Link
-							href="/digest"
-							className="rounded-md px-3 py-2 text-sm text-foreground/80 transition-colors hover:text-foreground"
-						>
-							Digest
-						</Link>
+						<ResourcesMenu />
 						<DevelopersMenu />
 					</nav>
 				</div>
@@ -44,9 +40,7 @@ export function Header() {
 				</div>
 			</div>
 			<div className="flex items-center justify-center border-t border-line/70 sm:hidden">
-				<Link href="/digest" className="px-3 py-2 text-sm text-foreground/80">
-					Digest
-				</Link>
+				<ResourcesMenu />
 				<DevelopersMenu />
 			</div>
 		</header>
