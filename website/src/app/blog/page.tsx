@@ -6,10 +6,10 @@ import { posts } from "@/lib/posts"
 
 export const metadata: Metadata = {
 	title: "Blog — hronika",
-	description: "Writing on agents, state, and Hronika.",
+	description: "Writing on agents, state, and how Hronika recovers an agent loop so you can step back to an earlier checkpoint.",
 	openGraph: {
 		title: "Blog — hronika",
-		description: "Writing on agents, state, and Hronika.",
+		description: "Writing on agents, state, and how Hronika recovers an agent loop so you can step back to an earlier checkpoint.",
 		url: "/blog",
 	},
 }

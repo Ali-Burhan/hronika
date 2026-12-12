@@ -23,6 +23,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 			title: post.title,
 			description: post.summary,
 			url: `/blog/${post.slug}`,
+			images: [
+				{
+					url: "/og/state-recovery-in-ai-agents.png",
+					width: 1200,
+					height: 630,
+					alt: post.title,
+				},
+			],
+		},
+		twitter: {
+			card: "summary_large_image",
+			title: post.title,
+			description: post.summary,
+			images: ["/og/state-recovery-in-ai-agents.png"],
 		},
 	}
 }
