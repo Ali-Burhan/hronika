@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 			url: `/blog/${post.slug}`,
 			images: [
 				{
-					url: `/blog/${post.slug}/opengraph-image`,
+					url: "/og/state-recovery-in-ai-agents.png",
 					width: 1200,
 					height: 630,
 					alt: post.title,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 			card: "summary_large_image",
 			title: post.title,
 			description: post.summary,
-			images: [`/blog/${post.slug}/opengraph-image`],
+			images: ["/og/state-recovery-in-ai-agents.png"],
 		},
 	}
 }
