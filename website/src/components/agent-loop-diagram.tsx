@@ -13,20 +13,25 @@ function Node({ children, accent = false }: { children: string; accent?: boolean
 	)
 }
 
-function HArrow() {
+function HArrow({ left = false, accent = false }: { left?: boolean; accent?: boolean }) {
+	const stroke = accent ? "#ff5a1f" : "#111113"
+	const head = (
+		<svg viewBox="0 0 8 12" className="h-3 w-2 shrink-0">
+			<path
+				d={left ? "M6.75 1.25 L1.5 6 L6.75 10.75" : "M1.25 1.25 L6.5 6 L1.25 10.75"}
+				fill="none"
+				stroke={stroke}
+				strokeWidth="1.5"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+			/>
+		</svg>
+	)
 	return (
 		<div className="flex w-full items-center" aria-hidden>
-			<span className="h-px flex-1 bg-foreground" />
-			<svg viewBox="0 0 8 12" className="h-3 w-2 shrink-0">
-				<path
-					d="M1.25 1.25 L6.5 6 L1.25 10.75"
-					fill="none"
-					stroke="#111113"
-					strokeWidth="1.5"
-					strokeLinecap="round"
-					strokeLinejoin="round"
-				/>
-			</svg>
+			{left ? head : null}
+			<span className={`h-px flex-1 ${accent ? "bg-accent" : "bg-foreground"}`} />
+			{left ? null : head}
 		</div>
 	)
 }
@@ -86,26 +91,24 @@ function Flow() {
 export function AgentLoopDiagram() {
 	return (
 		<figure className="my-10" aria-label={caption}>
-			<div className="mx-auto flex w-full max-w-sm flex-col items-center sm:hidden">
+			<div className="mx-auto grid w-fit grid-cols-[auto_2.5rem_auto] items-center sm:hidden">
 				<Node>Context Preparation</Node>
-				<div className="flex h-10 justify-center">
+				<div className="col-start-1 flex h-10 justify-center">
 					<VArrow />
 				</div>
-				<Node accent>Inference Request</Node>
-				<div className="grid w-full grid-cols-2 gap-3">
-					<div className="flex flex-col items-center">
-						<div className="flex h-12 justify-center gap-3">
-							<VArrow />
-							<VArrow up accent />
-						</div>
-						<Node accent>Tool Call</Node>
-					</div>
-					<div className="flex flex-col items-center">
-						<div className="flex h-12 justify-center">
-							<VArrow />
-						</div>
-						<Node>Model Answered</Node>
-					</div>
+				<div className="col-start-1">
+					<Node accent>Inference Request</Node>
+				</div>
+				<div className="flex flex-col gap-2">
+					<HArrow />
+					<HArrow left accent />
+				</div>
+				<Node accent>Tool Call</Node>
+				<div className="col-start-1 flex h-10 justify-center">
+					<VArrow />
+				</div>
+				<div className="col-start-1">
+					<Node>Model Answered</Node>
 				</div>
 			</div>
 
